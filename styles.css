@@ -1,0 +1,268 @@
+/* 
+  Valentine’s Day Story Styles
+  - Uses Playfair Display for headings and Quicksand for body text.
+  - Pages are full-height sections; JS toggles .is-active.
+  - Images share consistent height and use object-fit to avoid distortion.
+*/
+
+:root {
+  --ink: #2b2b2b;
+  --rose: #d45a7a;
+  --rose-dark: #b44763;
+  --cream: #fff7f5;
+  --blush: #fde4ea;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --radius: 18px;
+  --max-width: 980px;
+  --image-height: 320px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Quicksand", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #fff, var(--blush));
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  color: #2a1f2d;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-weight: 600;
+  color: #6b3b4a;
+}
+
+.book {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 20px 90px;
+}
+
+/* Each page is a full "section" but only one is shown at a time */
+.page {
+  display: none;
+  min-height: calc(100vh - 160px);
+  align-items: center;
+  justify-content: center;
+}
+
+.page.is-active {
+  display: flex;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.page-inner {
+  width: 100%;
+  background: var(--cream);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Side-by-side layout for page 3 */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.split figure {
+  margin-top: 0;
+}
+
+.split-text h2 {
+  margin-top: 0;
+}
+
+figure {
+  margin: 20px 0 0;
+}
+
+figure img {
+  width: 100%;
+  height: var(--image-height);
+  object-fit: contain;
+  background: #f8e9ee;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  display: block;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #5f4752;
+}
+
+.hero img {
+  height: 360px;
+}
+
+.small-photo img {
+  height: 240px;
+}
+
+.love-list {
+  margin: 12px 0 0;
+  padding: 0 0 0 18px;
+  font-weight: 600;
+}
+
+
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  background: rgba(255, 247, 245, 0.9);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav-btn {
+  border: none;
+  background: var(--rose);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--rose-dark);
+  transform: translateY(-1px);
+}
+
+.page-indicator {
+  font-weight: 600;
+  color: #4f3b44;
+}
+
+.surprise-btn {
+  margin-top: 16px;
+  border: none;
+  background: #ff8db0;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.surprise-message {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #8b2f51;
+  min-height: 1.5em;
+}
+
+/* Flower rain animation */
+.flower {
+  position: fixed;
+  top: -40px;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0.95;
+  z-index: 9999;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+
+.flower::before {
+  content: "✿";
+  display: block;
+  font-size: 24px;
+  color: #ff7aa2;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 820px) {
+  :root {
+    --image-height: 260px;
+  }
+
+  .page-inner {
+    padding: 24px;
+  }
+
+  .hero img {
+    height: 300px;
+  }
+
+  .small-photo img {
+    height: 210px;
+  }
+
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --image-height: 220px;
+  }
+
+  .small-photo img {
+    height: 190px;
+  }
+
+  .book {
+    padding: 22px 14px 90px;
+  }
+
+  .page-inner {
+    padding: 20px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+}

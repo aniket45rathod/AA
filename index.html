@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine’s Day Story</title>
+    <!-- Google Fonts: Playfair Display (headings) + Quicksand (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="book">
+      <!-- Page 1: Title -->
+      <section class="page is-active" data-page="1" aria-labelledby="page-1-title">
+        <div class="page-inner">
+          <h1 id="page-1-title">Our Valentine’s Story</h1>
+          <p class="subtitle">A little journey through us.</p>
+
+          <figure class="hero">
+            <img
+              src="images/01-title.jpg"
+              alt="A romantic photo representing our story"
+            />
+            <figcaption>“Every love story is beautiful, but ours is my favorite.”</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Page 2: How we met -->
+      <section class="page" data-page="2" aria-labelledby="page-2-title">
+        <div class="page-inner">
+          <h2 id="page-2-title">How We Met</h2>
+          <p>
+            It started with a simple hello and the feeling that this moment
+            mattered. The universe had a plan, and we were right on time.
+          </p>
+          <figure>
+            <img
+              src="images/02-how-we-met.jpg"
+              alt="A photo representing how we met"
+            />
+            <figcaption>Our very first spark.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Page 3: Our first date -->
+      <section class="page" data-page="3" aria-labelledby="page-3-title">
+        <div class="page-inner split">
+          <figure class="small-photo">
+            <img
+              src="images/03-first-date.jpg"
+              alt="A photo from our first date"
+            />
+            <figcaption>The night that changed everything.</figcaption>
+          </figure>
+          <div class="split-text">
+            <h2 id="page-3-title">Our First Date</h2>
+            <p>
+              We laughed, we talked, and time moved differently. That night felt
+              like the beginning of something unforgettable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 4: Things I love about you -->
+      <section class="page" data-page="4" aria-labelledby="page-4-title">
+        <div class="page-inner">
+          <h2 id="page-4-title">Things I Love About You</h2>
+          <ul class="love-list">
+            <li>Your laugh is my favorite sound.</li>
+            <li>The kindness you show everyone around you.</li>
+            <li>How safe and at home you make me feel.</li>
+            <li>Your curiosity, your courage, your heart.</li>
+          </ul>
+          <figure>
+            <img
+              src="images/04-things-i-love.jpg"
+              alt="A photo representing things I love about you"
+            />
+            <figcaption>Every day, I find something new to adore.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Page 5: Special moments collage -->
+      <section class="page" data-page="5" aria-labelledby="page-5-title">
+        <div class="page-inner">
+          <h2 id="page-5-title">Special Moment of My Life</h2>
+          <figure>
+            <img src="images/05-moment.jpg" alt="A special moment together" />
+            <figcaption>One moment, a thousand feelings.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Page 6: Valentine’s wish -->
+      <section class="page" data-page="6" aria-labelledby="page-6-title">
+        <div class="page-inner">
+          <h2 id="page-6-title">My Valentine’s Wish</h2>
+          <p>
+            Here’s to more laughs, more adventures, and a lifetime of holding
+            hands.
+          </p>
+          <figure>
+            <img
+              src="images/06-wish.jpg"
+              alt="A photo representing our Valentine's wish"
+            />
+            <figcaption>You are my favorite forever.</figcaption>
+          </figure>
+
+          <button id="surpriseBtn" class="surprise-btn" type="button">
+            Open Your Surprise
+          </button>
+          <p id="surpriseMessage" class="surprise-message" aria-live="polite">
+            <!-- Revealed by JS -->
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation + page indicator -->
+    <nav class="controls" aria-label="Story navigation">
+      <button id="prevBtn" type="button" class="nav-btn" aria-label="Previous page">
+        Previous
+      </button>
+      <span id="pageIndicator" class="page-indicator">Page 1 of 6</span>
+      <button id="nextBtn" type="button" class="nav-btn" aria-label="Next page">
+        Next
+      </button>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
